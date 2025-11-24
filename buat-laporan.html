@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Laporan - U-Help UNKLAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-poppins">
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 via-gray-50 to-blue-50">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-gradient-to-r from-blue-500 to-blue-900 shadow-lg backdrop-blur-sm">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="bg-white/10 backdrop-blur-sm p-2 rounded-xl border border-white/20 group-hover:scale-110 transition-all shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-white">U-Help</h1>
+                            <p class="text-xs text-blue-100">UNKLAB Complaint System</p>
+                        </div>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="index.html" class="text-blue-100 hover:text-white transition-colors">Dashboard</a>
+                        <a href="laporan-saya.html" class="text-blue-100 hover:text-white transition-colors">Laporan Saya</a>
+                        <a href="pusat-bantuan.html" class="text-blue-100 hover:text-white transition-colors">Pusat Bantuan</a>
+                        <a href="profil.html" class="text-blue-100 hover:text-white transition-colors">Profil</a>
+                    </div>
+
+                    <button onclick="logout()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20 transition-all">
+                        Keluar
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="max-w-3xl mx-auto">
+                <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-blue-500 mb-6 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Kembali
+                </a>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Buat Laporan Baru</h2>
+                        <p class="text-gray-600 mt-2">Laporkan masalah atau kerusakan fasilitas kampus dengan lengkap</p>
+                    </div>
+
+                    <form id="laporanForm" class="space-y-6">
+                        <!-- Kategori -->
+                        <div class="space-y-2">
+                            <label for="kategori" class="block text-sm font-medium text-gray-700">Kategori Masalah *</label>
+                            <select id="kategori" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all" required>
+                                <option value="">Pilih kategori masalah</option>
+                                <option value="kebersihan">Kebersihan</option>
+                                <option value="peralatan-kelas">Peralatan Kelas</option>
+                                <option value="peralatan-lab">Peralatan Lab</option>
+                                <option value="it-internet">IT / Internet</option>
+                                <option value="fasilitas-umum">Fasilitas Umum</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- Lokasi -->
+                        <div class="space-y-2">
+                            <label for="lokasi" class="block text-sm font-medium text-gray-700">Lokasi *</label>
+                            <select id="lokasi" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all" required>
+                                <option value="">Pilih lokasi</option>
+                                <option value="GK1">GK1</option>
+                                <option value="GK2">GK2</option>
+                                <option value="GK3">GK3</option>
+                                <option value="lab-komputer">Lab Komputer</option>
+                                <option value="perpustakaan">Perpustakaan</option>
+                                <option value="asrama">Asrama Crystal</option>
+                                <option value="asrama">Asrama Guest House</option>
+                                <option value="asrama">Asrama Edelweis</option>
+                                <option value="asrama">Asrama JAB</option>
+                                <option value="kantin">Kantin</option>
+                                <option value="area-parkir">Area Parkir</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- Deskripsi -->
+                        <div class="space-y-2">
+                            <label for="deskripsi" class="block text-sm font-medium text-gray-700">Deskripsi Masalah *</label>
+                            <textarea 
+                                id="deskripsi" 
+                                rows="5" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                placeholder="Jelaskan masalah secara detail..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- Urgensi -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-medium text-gray-700">Tingkat Urgensi</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 p-4 rounded-xl border-2 border-gray-200 hover:bg-gray-50 cursor-pointer transition-all">
+                                    <input type="radio" name="urgensi" value="rendah" class="w-4 h-4 text-blue-500 focus:ring-blue-500">
+                                    <div class="flex-1">
+                                        <span class="font-semibold text-gray-900 block">Rendah</span>
+                                        <span class="text-sm text-gray-600">Tidak mendesak, bisa ditangani nanti</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-3 p-4 rounded-xl border-2 border-gray-200 hover:bg-gray-50 cursor-pointer transition-all">
+                                    <input type="radio" name="urgensi" value="sedang" class="w-4 h-4 text-blue-500 focus:ring-blue-500" checked>
+                                    <div class="flex-1">
+                                        <span class="font-semibold text-gray-900 block">Sedang</span>
+                                        <span class="text-sm text-gray-600">Perlu perhatian dalam beberapa hari</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-3 p-4 rounded-xl border-2 border-gray-200 hover:bg-gray-50 cursor-pointer transition-all">
+                                    <input type="radio" name="urgensi" value="tinggi" class="w-4 h-4 text-blue-500 focus:ring-blue-500">
+                                    <div class="flex-1">
+                                        <span class="font-semibold text-gray-900 block">Tinggi</span>
+                                        <span class="text-sm text-gray-600">Mendesak, perlu penanganan segera</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Upload File -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">Upload Foto/Video (Opsional)</label>
+                            <div class="relative border-2 border-dashed border-blue-300 rounded-2xl p-8 text-center hover:border-blue-500 hover:bg-blue-50 transition-all cursor-pointer group">
+                                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-all rounded-2xl"></div>
+                                <div class="relative z-10">
+                                    <svg class="w-10 h-10 mx-auto mb-3 text-blue-500 group-hover:scale-110 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="text-sm font-medium mb-1">
+                                        Klik untuk upload atau drag & drop
+                                    </p>
+                                    <p class="text-xs text-gray-600">
+                                        PNG, JPG, MP4 (Max. 10MB)
+                                    </p>
+                                </div>
+                                <input type="file" id="file" class="hidden" accept="image/*,video/*">
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="flex gap-4 pt-4">
+                            <a href="index.html" class="flex-1 py-3 px-4 border-2 border-gray-200 hover:bg-gray-50 text-gray-900 rounded-xl font-semibold text-center transition-all">
+                                Batal
+                            </a>
+                            <button type="submit" class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-900 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                                Kirim Laporan →
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

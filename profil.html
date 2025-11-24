@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - U-Help UNKLAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-poppins">
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 via-gray-50 to-blue-50">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-gradient-to-r from-blue-500 to-blue-900 shadow-lg backdrop-blur-sm">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="bg-white/10 backdrop-blur-sm p-2 rounded-xl border border-white/20 group-hover:scale-110 transition-all shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-white">U-Help</h1>
+                            <p class="text-xs text-blue-100">UNKLAB Complaint System</p>
+                        </div>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="index.html" class="text-blue-100 hover:text-white transition-colors">Dashboard</a>
+                        <a href="laporan-saya.html" class="text-blue-100 hover:text-white transition-colors">Laporan Saya</a>
+                        <a href="pusat-bantuan.html" class="text-blue-100 hover:text-white transition-colors">Pusat Bantuan</a>
+                        <a href="profil.html" class="text-white font-medium transition-colors">Profil</a>
+                    </div>
+
+                    <button onclick="logout()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20 transition-all">
+                        Keluar
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="max-w-5xl mx-auto">
+                <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-blue-500 mb-6 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Kembali
+                </a>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Profile Card -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 text-center animate-fade-in">
+                            <div class="relative inline-block mb-4">
+                                <div class="w-32 h-32 bg-gradient-to-br from-blue-500 to-blue-900 rounded-full flex items-center justify-center text-white text-4xl font-bold border-4 border-blue-200 shadow-lg overflow-hidden group">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-all"></div>
+                                    <span class="relative z-10">JD</span>
+                                </div>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-1">Rorie, Reva Elzany</h2>
+                            <p class="text-gray-600 mb-1">12410041@unklab.ac.id</p>
+                            <p class="text-sm text-gray-500 mb-4">NIM: 105012410006</p>
+                            <p class="text-sm font-medium text-blue-500 mb-6">Mahasiswa - Sistem Informasi</p>
+                            
+                            <button class="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-900 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                                Edit Profil
+                            </button>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="mt-6 space-y-4">
+                            <div class="bg-gradient-to-br from-blue-500 to-blue-900 text-white rounded-xl p-4 shadow-lg hover:scale-105 transition-all">
+                                <p class="text-3xl font-bold">12</p>
+                                <p class="text-sm opacity-90">Total Laporan</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-500 to-green-700 text-white rounded-xl p-4 shadow-lg hover:scale-105 transition-all">
+                                <p class="text-3xl font-bold">7</p>
+                                <p class="text-sm opacity-90">Laporan Selesai</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-amber-500 to-amber-700 text-white rounded-xl p-4 shadow-lg hover:scale-105 transition-all">
+                                <p class="text-3xl font-bold">5</p>
+                                <p class="text-sm opacity-90">Sedang Diproses</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Information Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Informasi Profil</h2>
+                            
+                            <form id="profilForm" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label for="namaDepan" class="block text-sm font-medium text-gray-700">Nama Depan</label>
+                                        <input 
+                                            type="text" 
+                                            id="namaDepan" 
+                                            value="Reva"
+                                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        >
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <label for="namaBelakang" class="block text-sm font-medium text-gray-700">Nama Belakang</label>
+                                        <input 
+                                            type="text" 
+                                            id="namaBelakang" 
+                                            value="Rorie"
+                                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        value="12410041@unklab.ac.id"
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        disabled
+                                    >
+                                    <p class="text-xs text-gray-500">Email tidak dapat diubah</p>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="nim" class="block text-sm font-medium text-gray-700">NIM</label>
+                                    <input 
+                                        type="text" 
+                                        id="nim" 
+                                        value="105012410006"
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="jurusan" class="block text-sm font-medium text-gray-700">Jurusan</label>
+                                    <input 
+                                        type="text" 
+                                        id="jurusan" 
+                                        value="Sistem Informasi"
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="telepon" class="block text-sm font-medium text-gray-700">No. Telepon</label>
+                                    <input 
+                                        type="tel" 
+                                        id="telepon" 
+                                        value="+62 812 3456 7890"
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                    >
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="alamat" class="block text-sm font-medium text-gray-700">Alamat</label>
+                                    <textarea 
+                                        id="alamat" 
+                                        rows="3"
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        placeholder="Masukkan alamat lengkap..."
+                                    >Asrama Mahasiswa UNKLAB, Airmadidi</textarea>
+                                </div>
+
+                                <div class="pt-4">
+                                    <button 
+                                        type="submit" 
+                                        class="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-900 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                                    >
+                                        Simpan Perubahan
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Change Password Section -->
+                        <div class="mt-6 bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Ubah Password</h2>
+                            
+                            <form id="passwordForm" class="space-y-6">
+                                <div class="space-y-2">
+                                    <label for="passwordLama" class="block text-sm font-medium text-gray-700">Password Lama</label>
+                                    <input 
+                                        type="password" 
+                                        id="passwordLama" 
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        placeholder="••••••••"
+                                    >
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="passwordBaru" class="block text-sm font-medium text-gray-700">Password Baru</label>
+                                    <input 
+                                        type="password" 
+                                        id="passwordBaru" 
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        placeholder="••••••••"
+                                    >
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label for="konfirmasiPassword" class="block text-sm font-medium text-gray-700">Konfirmasi Password Baru</label>
+                                    <input 
+                                        type="password" 
+                                        id="konfirmasiPassword" 
+                                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all"
+                                        placeholder="••••••••"
+                                    >
+                                </div>
+
+                                <button 
+                                    type="submit" 
+                                    class="w-full py-3 px-4 bg-gradient-to-r from-blue-500 to-blue-900 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                                >
+                                    Ubah Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

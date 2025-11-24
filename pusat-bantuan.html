@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan - U-Help UNKLAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-poppins">
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 via-gray-50 to-blue-50">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-gradient-to-r from-blue-500 to-blue-900 shadow-lg backdrop-blur-sm">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="bg-white/10 backdrop-blur-sm p-2 rounded-xl border border-white/20 group-hover:scale-110 transition-all shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-white">U-Help</h1>
+                            <p class="text-xs text-blue-100">UNKLAB Complaint System</p>
+                        </div>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="index.html" class="text-blue-100 hover:text-white transition-colors">Dashboard</a>
+                        <a href="laporan-saya.html" class="text-blue-100 hover:text-white transition-colors">Laporan Saya</a>
+                        <a href="pusat-bantuan.html" class="text-white font-medium transition-colors">Pusat Bantuan</a>
+                        <a href="profil.html" class="text-blue-100 hover:text-white transition-colors">Profil</a>
+                    </div>
+
+                    <button onclick="logout()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20 transition-all">
+                        Keluar
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="max-w-5xl mx-auto">
+                <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-blue-500 mb-6 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Kembali
+                </a>
+
+                <div class="space-y-6">
+                    <!-- FAQ Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="border-2 border-gray-100 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(1)" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-all">
+                                    <span class="font-semibold text-left">Bagaimana cara membuat laporan baru?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" id="icon-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="content-1" class="hidden p-4 bg-gray-50 border-t-2 border-gray-100">
+                                    <p class="text-gray-600">Klik tombol "Buat Laporan" di dashboard, isi formulir dengan lengkap, upload foto jika diperlukan, lalu klik "Kirim Laporan".</p>
+                                </div>
+                            </div>
+
+                            <div class="border-2 border-gray-100 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(2)" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-all">
+                                    <span class="font-semibold text-left">Berapa lama waktu respons untuk laporan?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" id="icon-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="content-2" class="hidden p-4 bg-gray-50 border-t-2 border-gray-100">
+                                    <p class="text-gray-600">Laporan akan direspons dalam 1-2 hari kerja. Untuk laporan dengan urgensi tinggi, respons akan lebih cepat (maksimal 24 jam).</p>
+                                </div>
+                            </div>
+
+                            <div class="border-2 border-gray-100 rounded-xl overflow-hidden">
+                                <button onclick="toggleAccordion(3)" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-all">
+                                    <span class="font-semibold text-left">Bagaimana cara melacak status laporan saya?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" id="icon-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="content-3" class="hidden p-4 bg-gray-50 border-t-2 border-gray-100">
+                                    <p class="text-gray-600">Kunjungi halaman "Laporan Saya" untuk melihat semua laporan dan statusnya. Anda juga akan menerima notifikasi email saat ada update.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Panduan Penggunaan</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-all">
+                                        1
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-2">Login ke Sistem</h3>
+                                    <p class="text-gray-600">Gunakan email dan password UNKLAB Anda untuk masuk ke sistem U-Help.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-all">
+                                        2
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-2">Buat Laporan</h3>
+                                    <p class="text-gray-600">Klik "Buat Laporan", pilih kategori dan lokasi, jelaskan masalah secara detail, dan upload foto jika ada.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-all">
+                                        3
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-2">Pantau Status</h3>
+                                    <p class="text-gray-600">Cek "Laporan Saya" untuk melihat update status laporan Anda (Pending, Diproses, Selesai).</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-all">
+                                        4
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 mb-2">Berikan Feedback</h3>
+                                    <p class="text-gray-600">Setelah laporan selesai, Anda dapat memberikan rating dan feedback untuk meningkatkan layanan kami.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontak Darurat Section -->
+                    <div class="bg-gradient-to-br from-red-500 to-red-700 text-white rounded-2xl shadow-lg p-8 animate-fade-in">
+                        <h2 class="text-2xl font-bold mb-6">Kontak Darurat</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all">
+                                <h3 class="font-bold mb-2">Security Kampus</h3>
+                                <p class="text-sm opacity-90">📞 (0431) 891035 ext. 111</p>
+                                <p class="text-sm opacity-90">⏰ 24 Jam</p>
+                            </div>
+
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all">
+                                <h3 class="font-bold mb-2">Bagian Umum</h3>
+                                <p class="text-sm opacity-90">📞 (0431) 891035 ext. 150</p>
+                                <p class="text-sm opacity-90">⏰ Senin-Jumat 08:00-17:00</p>
+                            </div>
+
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all">
+                                <h3 class="font-bold mb-2">IT Support</h3>
+                                <p class="text-sm opacity-90">📞 (0431) 891035 ext. 120</p>
+                                <p class="text-sm opacity-90">⏰ Senin-Jumat 08:00-17:00</p>
+                            </div>
+
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 hover:bg-white/20 transition-all">
+                                <h3 class="font-bold mb-2">Email Support</h3>
+                                <p class="text-sm opacity-90">✉️ uhelp@unklab.ac.id</p>
+                                <p class="text-sm opacity-90">⏰ Respons 1x24 jam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

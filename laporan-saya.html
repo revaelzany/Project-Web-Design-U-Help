@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Saya - U-Help UNKLAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-poppins">
+    <div class="min-h-screen bg-gradient-to-br from-gray-50 via-gray-50 to-blue-50">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-gradient-to-r from-blue-500 to-blue-900 shadow-lg backdrop-blur-sm">
+            <nav class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="bg-white/10 backdrop-blur-sm p-2 rounded-xl border border-white/20 group-hover:scale-110 transition-all shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-white">U-Help</h1>
+                            <p class="text-xs text-blue-100">UNKLAB Complaint System</p>
+                        </div>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="index.html" class="text-blue-100 hover:text-white transition-colors">Dashboard</a>
+                        <a href="laporan-saya.html" class="text-white font-medium transition-colors">Laporan Saya</a>
+                        <a href="pusat-bantuan.html" class="text-blue-100 hover:text-white transition-colors">Pusat Bantuan</a>
+                        <a href="profil.html" class="text-blue-100 hover:text-white transition-colors">Profil</a>
+                    </div>
+
+                    <button onclick="logout()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20 transition-all">
+                        Keluar
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <div class="max-w-5xl mx-auto">
+                <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-blue-500 mb-6 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Kembali
+                </a>
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-fade-in">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Laporan Saya</h2>
+                        <p class="text-gray-600 mt-2">Kelola dan pantau semua laporan yang telah Anda buat</p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button onclick="filterReports('semua')" class="filter-btn active px-4 py-2 rounded-lg font-medium transition-all" data-filter="semua">
+                            Semua (12)
+                        </button>
+                        <button onclick="filterReports('pending')" class="filter-btn px-4 py-2 rounded-lg font-medium transition-all" data-filter="pending">
+                            Pending (3)
+                        </button>
+                        <button onclick="filterReports('diproses')" class="filter-btn px-4 py-2 rounded-lg font-medium transition-all" data-filter="diproses">
+                            Diproses (5)
+                        </button>
+                        <button onclick="filterReports('selesai')" class="filter-btn px-4 py-2 rounded-lg font-medium transition-all" data-filter="selesai">
+                            Selesai (4)
+                        </button>
+                    </div>
+
+                    <!-- Reports List -->
+                    <div id="reportsList" class="space-y-4">
+                        <!-- Report 1 - Pending -->
+                        <div class="report-item border-2 border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all animate-fade-in" data-status="pending" style="animation-delay: 0.1s;">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">
+                                            Pending
+                                        </span>
+                                        <span class="text-sm text-gray-500">#LAP001</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-900 mb-1">Proyektor Rusak di Ruang A203</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Proyektor tidak menyala, perlu pengecekan kabel dan lampu</p>
+                                    <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+                                        <span>📍 GK1</span>
+                                        <span>📅 20 Nov 2024</span>
+                                        <span>⏰ Urgensi: Sedang</span>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-medium">
+                                    Lihat Detail
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Report 2 - Diproses -->
+                        <div class="report-item border-2 border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all animate-fade-in" data-status="diproses" style="animation-delay: 0.2s;">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">
+                                            Sedang Diproses
+                                        </span>
+                                        <span class="text-sm text-gray-500">#LAP002</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-900 mb-1">AC Tidak Dingin di Lab Komputer</h3>
+                                    <p class="text-sm text-gray-600 mb-2">AC menyala tetapi tidak mengeluarkan udara dingin</p>
+                                    <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+                                        <span>📍 Lab Komputer</span>
+                                        <span>📅 18 Nov 2024</span>
+                                        <span>⏰ Urgensi: Tinggi</span>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-medium">
+                                    Lihat Detail
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Report 3 - Selesai -->
+                        <div class="report-item border-2 border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all animate-fade-in" data-status="selesai" style="animation-delay: 0.3s;">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
+                                            Selesai
+                                        </span>
+                                        <span class="text-sm text-gray-500">#LAP003</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-900 mb-1">Toilet Mampet di GK2</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Toilet di lantai 2 mampet dan berbau</p>
+                                    <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+                                        <span>📍 GK2</span>
+                                        <span>📅 15 Nov 2024</span>
+                                        <span>✅ Diselesaikan: 17 Nov 2024</span>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-medium">
+                                    Lihat Detail
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Report 4 - Diproses -->
+                        <div class="report-item border-2 border-gray-100 rounded-xl p-6 hover:shadow-lg transition-all animate-fade-in" data-status="diproses" style="animation-delay: 0.4s;">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">
+                                            Sedang Diproses
+                                        </span>
+                                        <span class="text-sm text-gray-500">#LAP004</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-gray-900 mb-1">WiFi Lemot di Perpustakaan</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Koneksi internet sangat lambat, sulit untuk mengakses jurnal online</p>
+                                    <div class="flex flex-wrap gap-4 text-xs text-gray-500">
+                                        <span>📍 Perpustakaan</span>
+                                        <span>📅 19 Nov 2024</span>
+                                        <span>⏰ Urgensi: Sedang</span>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-medium">
+                                    Lihat Detail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
